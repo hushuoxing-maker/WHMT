@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>古月·网红INS风商业门头提示词生成器</title>
+  <style>
+    *{
+      box-sizing: border-box;
+      margin:0; padding:0;
+      font-family: "Microsoft YaHei", sans-serif;
+    }
+    body{
+      background: linear-gradient(135deg, #FFF9FB 0%, #FFE8F0 100%);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+    .header{
+      width:100%;
+      background: linear-gradient(90deg, #F472B6, #EC4899);
+      color:#fff;
+      text-align:center;
+      padding:30px 20px;
+      border-radius:0 0 16px 16px;
+      box-shadow:0 4px 16px rgba(244,114,182,0.12);
+    }
+    .header h1{
+      font-size:26px;
+      margin-bottom:8px;
+    }
+    .header p{
+      font-size:15px;
+      opacity:0.9;
+    }
+
+    /* 登录模块 */
+    .login-wrap{
+      max-width:400px;
+      margin:30px auto;
+      background:#fff;
+      padding:30px;
+      border-radius:16px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.05);
+    }
+    .login-title{
+      font-size:18px;
+      font-weight:bold;
+      margin-bottom:20px;
+      text-align:center;
+      color:#333;
+    }
+    .input-row{
+      margin-bottom:16px;
+    }
+    .input-row label{
+      display:block;
+      font-size:14px;
+      margin-bottom:6px;
+      color:#555;
+    }
+    .input{
+      width:100%;
+      padding:12px 14px;
+      border:1px solid #ddd;
+      border-radius:8px;
+      font-size:15px;
+      outline:none;
+    }
+    .input:focus{
+      border-color:#F472B6;
+    }
+    .code-row{
+      display:flex;
+      gap:10px;
+    }
+    .code-row input{
+      flex:1;
+    }
+    .code-btn{
+      width:120px;
+      background:#F9A8D4;
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .code-btn:disabled{
+      background:#ccc;
+      cursor:not-allowed;
+    }
+    .login-btn{
+      width:100%;
+      padding:14px;
+      background:linear-gradient(90deg,#F472B6,#EC4899);
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+      margin-top:10px;
+      cursor:pointer;
+    }
+
+    /* 主功能 */
+    .main-wrap{
+      display:none;
+      max-width:800px;
+      margin:0 auto;
+      padding:0 20px;
+    }
+    .input-box{
+      width:100%;
+      padding:15px;
+      border:1px solid #eee;
+      border-radius:10px;
+      font-size:16px;
+      margin-bottom:20px;
+      outline:none;
+    }
+    .input-box:focus{
+      border-color:#F472B6;
+    }
+    .gen-btn{
+      width:100%;
+      padding:16px;
+      background:linear-gradient(90deg,#F472B6,#F9A8D4);
+      color:#fff;
+      border:none;
+      border-radius:10px;
+      font-size:17px;
+      cursor:pointer;
+    }
+    .gen-btn:disabled{
+      background:#FDCFE8;
+      cursor:not-allowed;
+    }
+
+    /* 结果 */
+    .result-item{
+      background:#fff;
+      padding:18px;
+      border-left:4px solid #F472B6;
+      border-radius:12px;
+      margin-bottom:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+    }
+    .item-text{
+      flex:1;
+      font-size:14px;
+      line-height:1.6;
+      color:#333;
+    }
+    .copy-btn{
+      padding:8px 12px;
+      background:#F472B6;
+      color:#fff;
+      border:none;
+      border-radius:6px;
+      font-size:13px;
+      white-space:nowrap;
+      cursor:pointer;
+    }
+    .copy-all-btn{
+      display:block;
+      margin:20px auto;
+      padding:12px 24px;
+      background:#F472B6;
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🌸 古月·网红INS风商业门头提示词生成器</h1>
+  <p>白天正立面｜平视无遮挡｜8K写实｜100%可施工</p >
+</div>
+
+<!-- 登录 -->
+<div class="login-wrap" id="loginWrap">
+  <div class="login-title">手机号登录</div>
+  <div class="input-row">
+    <label>手机号</label>
+    <input type="text" class="input" id="phone" placeholder="请输入手机号">
+  </div>
+  <div class="input-row">
+    <label>验证码</label>
+    <div class="code-row">
+      <input type="text" class="input" id="code" placeholder="验证码">
+      <button class="code-btn" id="codeBtn" onclick="getCode()">获取验证码</button>
+    </div>
+  </div>
+  <button class="login-btn" onclick="login()">登录</button>
+</div>
+
+<!-- 主功能 -->
+<div class="main-wrap" id="mainWrap">
+  <div style="background:#fff; padding:30px; border-radius:16px; margin-bottom:30px;">
+    <div style="margin-bottom:10px; font-size:16px; font-weight:bold;">店铺行业类型</div>
+    <input class="input-box" id="industry" placeholder="例如：奶茶咖啡、甜品烘焙、美甲美睫、女装店">
+    <button class="gen-btn" id="genBtn" onclick="generate()">🚀 生成20组不重复提示词</button>
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<script>
+  // ======================
+  // 这里换成你自己的 API 地址
+  // ======================
+  const API = {
+    sendCode: "/api/sendCode",       // 获取验证码
+    login: "/api/login",             // 登录
+    generate: "/api/generatePrompt"  // 生成提示词
+  };
+
+  // 存储 token
+  let token = localStorage.getItem("token");
+
+  // 页面加载时判断是否已登录
+  window.onload = function () {
+    if (token) {
+      document.getElementById("loginWrap").style.display = "none";
+      document.getElementById("mainWrap").style.display = "block";
+    }
+  };
+
+  // ======================================
+  // 1. 获取验证码（调用真实API）
+  // ======================================
+  async function getCode() {
+    let phone = document.getElementById('phone').value;
+    if (!/^1[3-9]\d{9}$/.test(phone)) {
+      alert('请输入正确手机号');
+      return;
+    }
+
+    try {
+      let res = await fetch(API.sendCode, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: phone })
+      });
+      let data = await res.json();
+
+      if (data.code !== 0) {
+        alert(data.msg || "发送失败");
+        return;
+      }
+    } catch (e) {
+      alert("接口请求失败");
+      return;
+    }
+
+    // 倒计时
+    let btn = document.getElementById('codeBtn');
+    btn.disabled = true;
+    let s = 60;
+    let timer = setInterval(() => {
+      s--;
+      btn.innerText = s + '秒后重发';
+      if (s <= 0) {
+        clearInterval(timer);
+        btn.disabled = false;
+        btn.innerText = '获取验证码';
+      }
+    }, 1000);
+  }
+
+  // ======================================
+  // 2. 登录（真实API，返回token）
+  // ======================================
+  async function login() {
+    let phone = document.getElementById('phone').value;
+    let code = document.getElementById('code').value;
+    if (!phone || !code) {
+      alert('请输入手机号和验证码');
+      return;
+    }
+
+    try {
+      let res = await fetch(API.login, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          phone: phone,
+          code: code
+        })
+      });
+      let data = await res.json();
+
+      if (data.code !== 0) {
+        alert(data.msg || "登录失败");
+        return;
+      }
+
+      // 保存 token
+      token = data.data.token;
+      localStorage.setItem("token", token);
+      alert("登录成功！");
+
+      // 显示功能页
+      document.getElementById('loginWrap').style.display = 'none';
+      document.getElementById('mainWrap').style.display = 'block';
+    } catch (e) {
+      alert("登录接口请求失败");
+    }
+  }
+
+  // ======================================
+  // 3. 生成提示词（带token请求真实API）
+  // ======================================
+  let allPrompts = [];
+  async function generate() {
+    let industry = document.getElementById('industry').value.trim();
+    if (!industry) {
+      alert('请输入店铺类型');
+      return;
+    }
+    if (!token) {
+      alert("请先登录");
+      return;
+    }
+
+    let btn = document.getElementById('genBtn');
+    btn.disabled = true;
+    btn.innerText = '正在生成...';
+
+    try {
+      let res = await fetch(API.generate, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "token": token  // 后端需要的token
+        },
+        body: JSON.stringify({
+          industry: industry,
+          count: 20  // 生成20条
+        })
+      });
+      let data = await res.json();
+
+      if (data.code !== 0) {
+        alert(data.msg || "生成失败");
+        return;
+      }
+
+      // 后端返回的提示词列表
+      allPrompts = data.data.list;
+      showResult();
+    } catch (e) {
+      alert("生成接口请求异常");
+    } finally {
+      btn.disabled = false;
+      btn.innerText = '🚀 生成20组不重复提示词';
+    }
+  }
+
+  // 展示结果
+  function showResult() {
+    let html = "";
+    allPrompts.forEach((item, i) => {
+      html += `
+      <div class="result-item">
+        <div class="item-text">${i + 1}. ${item}</div>
+        <button class="copy-btn" onclick="copyOne('${item.replace(/'/g, "&apos;")}',this)">复制</button>
+      </div>`;
+    });
+    html += `<button class="copy-all-btn" onclick="copyAll()">📋 一键复制全部</button>`;
+    document.getElementById("result").innerHTML = html;
+  }
+
+  // 复制
+  function copyOne(txt, btn) {
+    navigator.clipboard.writeText(txt).then(() => {
+      btn.innerText = '已复制';
+      btn.style.background = '#ccc';
+    });
+  }
+  function copyAll() {
+    navigator.clipboard.writeText(allPrompts.join('\n\n')).then(() => {
+      alert('已复制全部20条！');
+    });
+  }
+</script>
+</body>
+</html>
